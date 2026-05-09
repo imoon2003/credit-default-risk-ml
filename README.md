@@ -6,7 +6,7 @@ This project uses machine learning to predict whether a credit card client is li
 
 The project compares baseline and advanced classification models, evaluates performance using business-relevant metrics, improves model performance through class imbalance tuning and threshold analysis, and adds SHAP explainability to better understand model predictions.
 
-## Business Problem
+## Objective
 
 Credit default prediction is important for financial institutions because missed defaults can lead to financial losses and poor risk management. In this type of problem, accuracy alone can be misleading because most customers do not default.
 
