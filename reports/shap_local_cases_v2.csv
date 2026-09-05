@@ -1,0 +1,4 @@
+case_type,row_index,actual,probability,prediction,fold
+true_positive_high_risk,7756.0,1.0,0.915514821875018,1.0,1.0
+false_positive,19938.0,0.0,0.3876585527864808,1.0,5.0
+false_negative,22676.0,1.0,0.1462710419019769,0.0,5.0

@@ -1,10 +1,10 @@
+import joblib
 import numpy as np
 import pandas as pd
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.metrics import brier_score_loss
 
@@ -16,6 +16,11 @@ from data_split import (
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+MODEL_PATH = (
+    PROJECT_ROOT
+    / "models"
+    / "tuned_random_forest_v2_encoded.pkl"
+)
 
 REPORTS_DIR = PROJECT_ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
@@ -24,21 +29,6 @@ REPORTS_DIR.mkdir(exist_ok=True)
 FIGURES_DIR.mkdir(exist_ok=True)
 
 CV_FOLDS = 5
-
-
-def build_tuned_model():
-
-    return RandomForestClassifier(
-        n_estimators=500,
-        min_samples_split=10,
-        min_samples_leaf=1,
-        max_features=0.5,
-        max_depth=8,
-        class_weight=None,
-        random_state=RANDOM_STATE,
-        n_jobs=1
-    )
-
 
 def create_calibration_table(y_true, probabilities):
     """
@@ -91,7 +81,8 @@ def main():
     print(f"\nTraining rows: {len(X_train):,}")
     print(f"Final test rows held out: {len(X_test):,}")
 
-    model = build_tuned_model()
+    print("\nLoading final encoded Random Forest pipeline...")
+    model = joblib.load(MODEL_PATH)
 
     cv = StratifiedKFold(
         n_splits=CV_FOLDS,
@@ -110,7 +101,7 @@ def main():
         y=y_train,
         cv=cv,
         method="predict_proba",
-        n_jobs=-1
+        n_jobs=2
     )[:, 1]
 
     # -----------------------------
@@ -254,8 +245,8 @@ def main():
     )
 
     print(
-        "\nThe final 6,000-row test set "
-        "remains untouched."
+        "\nCalibration analysis used development data only. "
+        "The final holdout was not used in this analysis."
     )
 
 

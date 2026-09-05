@@ -1,9 +1,7 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-jupyter
-ipykernel
-shap
-joblib
+numpy==2.5.2
+pandas==3.0.5
+scikit-learn==1.9.0
+matplotlib==3.11.1
+joblib==1.6.0
+shap==0.52.0
+xgboost==3.4.1
